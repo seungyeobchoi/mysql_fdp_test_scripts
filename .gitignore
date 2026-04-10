@@ -1,0 +1,13 @@
+# 기존 레포지토리 제외
+mysql_ext4/
+mysql_fdp_8/
+
+# 로그 및 데이터 파일 제외
+*.log
+*.csv
+lost+found/
+
+# 기타 실행 파일 (C 컴파일 결과물 등)
+fdp_merge_test
+fdp_merge_test_buffer
+leg_test0

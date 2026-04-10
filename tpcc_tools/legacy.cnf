@@ -1,0 +1,43 @@
+[mysqld]
+basedir = /home/dblab/mysql_build
+socket  = /tmp/mysql.sock
+pid-file = /tmp/mysqld.pid
+
+#(direct IO)
+datadir = /mnt/fdp
+innodb_flush_method = O_DIRECT
+innodb_extend_and_initialize=ON
+
+#(non-direct IO)
+#log_bin   = /mnt/mysql_8/mysql_log/mysql-bin
+skip-log-bin
+relay_log = /mnt/mysql_8/mysql_log/mysql-relay
+innodb_log_group_home_dir = /mnt/mysql_8/mysql_log/innodb_log
+log-error = /mnt/mysql_8/mysql_log/mysqld.err
+
+#unuse aio
+#innodb_use_native_aio = 0
+innodb_read_io_threads = 16
+innodb_write_io_threads = 16
+innodb_page_cleaners    = 8
+
+# 권장 기본값
+server_id = 1
+
+max_connections   = 3000
+back_log          = 2048
+thread_cache_size = 512
+innodb_redo_log_capacity = 16G
+innodb_io_capacity = 4000
+innodb_io_capacity_max = 8000
+max_prepared_stmt_count=262144
+innodb_buffer_pool_size=10G
+innodb_buffer_pool_instances=8
+innodb_lock_wait_timeout = 120
+
+# 파일 핸들(많은 커넥션/테이블에 대비)
+open_files_limit  = 100000
+table_open_cache  = 8000
+
+[client]
+socket = /tmp/mysql.sock
